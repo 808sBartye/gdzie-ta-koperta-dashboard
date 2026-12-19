@@ -985,7 +985,7 @@ export default function AdminDashboardPage() {
                     )}
                     <div className="mt-2.5 flex items-center justify-between gap-2">
                       <a
-                        href={`/?lat=${editLat}&lng=${editLng}`}
+                        href={`/app?lat=${editLat}&lng=${editLng}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Zobacz tę kopertę na mapie publicznej (otwiera w nowej karcie)"
