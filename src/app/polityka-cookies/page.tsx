@@ -49,9 +49,11 @@ export default function PolitykaCookiesPage() {
               OpenStreetMap.
             </li>
             <li>
-              <strong>Analityka techniczna</strong> — jeżeli jest włączona,
-              może służyć do podstawowego pomiaru działania serwisu, np. liczby
-              odwiedzin, błędów albo wydajności strony.
+              <strong>Analityka techniczna i statystyki ruchu</strong> — po
+              wyrażeniu zgody serwis korzysta z Vercel Analytics oraz Google
+              Analytics 4 w celu pomiaru odwiedzin, sposobu korzystania z mapy
+              (np. wyznaczania tras i zgłoszeń kopert) oraz poprawy
+              użyteczności serwisu.
             </li>
           </ul>
 

@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 
 const COOKIE_CONSENT_KEY = "gdzietakoperta.cookieConsent.v1";
 const COOKIE_POLICY_VERSION = "2026-05-05";
@@ -73,6 +75,23 @@ export function CookieConsent() {
   return (
     <>
       {accepted ? <Analytics /> : null}
+      {accepted && GA_MEASUREMENT_ID ? (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+            strategy="afterInteractive"
+          />
+          <Script id="google-analytics-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
+              gtag('js', new Date());
+              gtag('config', '${GA_MEASUREMENT_ID}');
+            `}
+          </Script>
+        </>
+      ) : null}
 
       {!accepted ? (
         <section
